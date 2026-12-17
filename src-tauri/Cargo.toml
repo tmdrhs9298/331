@@ -1,0 +1,37 @@
+[package]
+name = "glassdesk"
+version = "1.0.0"
+description = "GlassDesk - 다크 글래스모피즘 데스크톱 위젯"
+authors = ["GlassDesk"]
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "glassdesk_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+reqwest = { version = "0.13.3", default-features = false, features = ["json", "native-tls"] }
+serde = { version = "1.0.230", features = ["derive"] }
+futures-util = { version = "0.3", default-features = false, features = ["alloc", "async-await-macro"] }
+serde_json = "1.0.157"
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-window-state = "2"
+tokio = { version = "1.53.4", features = ["time"] }
+window-vibrancy = "0.8.1"
+windows-sys = { version = "0.60", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_UI_Accessibility", "Win32_Graphics_Dwm", "Wdk_System_SystemServices", "Win32_System_SystemInformation", "Win32_UI_Shell"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+

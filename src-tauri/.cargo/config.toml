@@ -1,0 +1,3 @@
+# Keep multi-GB build output out of the OneDrive-synced project folder.
+[build]
+target-dir = "C:/Users/dayar/.cache/glassdesk-target"
